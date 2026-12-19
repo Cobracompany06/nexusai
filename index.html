@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="Nexus Mask trading command centre">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' http: https:; font-src 'self' data:;">
+  <title>Nexus Mask Bot</title>
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/app-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/config.js"></script>
+  <script src="cordova.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div id="bootSplash" class="boot-splash" role="status" aria-live="polite">
+    <div class="boot-splash-rings" aria-hidden="true"><span></span><span></span><span></span></div>
+    <img src="assets/nexus-mask-logo.png" alt="" class="boot-splash-logo">
+    <div class="boot-splash-name">NEXUS <span>MASK</span></div>
+    <div class="boot-splash-powered">POWERED BY <strong>COBRA X</strong></div>
+    <div class="boot-splash-track"><i></i></div>
+    <div class="boot-splash-status">INITIALIZING SECURE TRADING INTERFACE</div>
+  </div>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <main id="authView" class="auth-view">
+    <div class="auth-image-wash"></div>
+    <div class="auth-sweep auth-sweep-one" aria-hidden="true"></div>
+    <div class="auth-sweep auth-sweep-two" aria-hidden="true"></div>
+    <div class="auth-panel">
+      <div class="auth-topline"><span class="live-mark"></span> NEXUS SECURITY GATE <span class="auth-topline-side">V 2.8.3</span></div>
+      <div class="auth-brand">
+        <div class="auth-logo-frame"><img src="assets/nexus-mask-logo.png" alt="Nexus Mask Bot logo" class="auth-logo"></div>
+        <div class="eyebrow">POCKET OPTION · CONTROL SYSTEM</div>
+        <h1>NEXUS <span>MASK</span></h1>
+        <p class="muted">Precision interface. Disciplined session controls.</p>
+      </div>
+      <div id="authTabs" class="auth-tabs">
+        <button class="auth-tab active" id="loginTab" type="button">Sign in</button>
+        <button class="auth-tab" id="signupTab" type="button">Create account</button>
+      </div>
+      <form id="authForm" class="auth-form">
+        <label>Email address<input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password<input id="authPassword" type="password" autocomplete="current-password" minlength="1" maxlength="128" placeholder="Enter your password" required></label>
+        <label id="authPasswordConfirmWrap" class="auth-confirm-wrap hidden">Confirm password<input id="authPasswordConfirm" type="password" autocomplete="new-password" minlength="12" maxlength="128" placeholder="Re-enter your password"></label>
+        <div id="passwordStrength" class="password-strength hidden" aria-live="polite">
+          <div class="password-strength-track"><i id="passwordStrengthBar"></i></div>
+          <small id="passwordStrengthText">Use 12+ characters with uppercase, lowercase, number and symbol.</small>
+        </div>
+        <p id="authMessage" class="form-message" aria-live="polite"></p>
+        <button id="authSubmit" class="primary-button full-width" type="submit">ENTER THE GRID <span>↗</span></button>
+        <button id="forgotPasswordButton" class="auth-text-link" type="button">Forgot password?</button>
+      </form>
+      <div id="forgotPasswordPanel" class="forgot-password-panel hidden">
+        <div class="forgot-panel-heading"><span class="forgot-panel-icon">⌁</span><div><strong>ACCOUNT RECOVERY</strong><small>Verify your registered email address</small></div></div>
+        <form id="forgotRequestForm" class="auth-form">
+          <label>Registered email<input id="forgotEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+          <p class="auth-helper-copy">We'll send a six-digit verification code if this email belongs to a Nexus account.</p>
+          <p id="forgotRequestMessage" class="form-message" aria-live="polite"></p>
+          <button id="forgotRequestSubmit" class="primary-button full-width" type="submit">SEND VERIFICATION CODE <span>↗</span></button>
+        </form>
+        <form id="forgotResetForm" class="auth-form hidden">
+          <div class="recovery-email-chip"><span>CODE SENT TO</span><strong id="forgotResetEmail"></strong></div>
+          <label>Six-digit email code<input id="forgotOtp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" minlength="6" placeholder="000000" required></label>
+          <label>New password<input id="forgotNewPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" placeholder="Create a strong password" required></label>
+          <div class="password-strength"><div class="password-strength-track"><i id="resetPasswordStrengthBar"></i></div><small id="resetPasswordStrengthText">12+ characters · uppercase · lowercase · number · symbol</small></div>
+          <label>Confirm new password<input id="forgotConfirmPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" placeholder="Confirm your new password" required></label>
+          <p id="forgotResetMessage" class="form-message" aria-live="polite"></p>
+          <button id="forgotResetSubmit" class="primary-button full-width" type="submit">VERIFY CODE & RESET <span>↗</span></button>
+          <button id="resendForgotOtp" class="auth-text-link" type="button">Resend code</button>
+        </form>
+        <button id="forgotBackButton" class="auth-text-link auth-back-link" type="button">← Back to sign in</button>
+      </div>
+      <div id="authSecurity" class="auth-security"><span>⌑</span><p><strong>PRIVATE SESSION ACCESS</strong><br>Your Nexus sign-in token uses device secure storage. Broker credentials remain in the backend connection and are not placed in the Nexus account database.</p></div>
+      <p class="auth-note">Private access · Demo and explicitly confirmed live account modes.</p>
+    </div>
+  </main>
+
+  <main id="appView" class="app-view hidden">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <img src="assets/nexus-mask-logo.png" alt="Nexus Mask" class="brand-logo">
+        <div><strong>NEXUS <span>MASK</span></strong><small>POCKET OPTION BOT</small></div>
+      </div>
+      <div class="top-actions">
+        <span class="mode-chip" id="homeModeChip"><i></i> DEMO ENVIRONMENT</span>
+        <button id="historyButton" class="icon-button" type="button" title="Session report history" aria-label="Session report history">▤</button>
+        <button id="accountButton" class="account-action-button" type="button" title="Account details and preferences" aria-label="Open account centre"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.6-3.6 3.4-5.5 7.5-5.5s6.9 1.9 7.5 5.5"/><path d="M19 4.5v5M16.5 7h5"/></svg><span>ACCOUNT</span><b>›</b></button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">AUTONOMOUS MARKET RADAR</div>
+        <h2>Command the <span>market.</span></h2>
+        <p>One focused control point. Live session telemetry. Clear risk limits.</p>
+      </div>
+      <div class="hero-status"><span class="status-dot" id="homeStatusDot"></span><span id="homeStatusText">SYSTEM STANDBY</span></div>
+    </section>
+
+    <section class="orb-stage" aria-label="Account balance and bot control">
+      <div class="orbit-system" aria-hidden="true">
+        <svg class="orbit-svg" viewBox="0 0 700 700" role="presentation">
+          <defs>
+            <linearGradient id="orbitRed" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff6666"/>
+              <stop offset=".48" stop-color="#ff1717"/>
+              <stop offset="1" stop-color="#c90000"/>
+            </linearGradient>
+          </defs>
+          <!-- Full, stationary inner circle: the complete outcome ring now sits inside. -->
+          <circle class="orbit-static-ring" cx="350" cy="350" r="145" fill="none" stroke="url(#orbitRed)" stroke-width="7"/>
+          <circle class="orbit-static-ring orbit-static-ring-secondary" cx="350" cy="350" r="160" fill="none" stroke="rgba(255,55,55,.58)" stroke-width="4"/>
+
+          <!-- Three long rotating orbit bands sit outside the complete stationary inner circle.
+               Each band has two concentric paths, each split into two long round-ended arcs. -->
+          <g class="orbit-track orbit-track-a">
+            <circle class="orbit-arc orbit-arc-primary" cx="350" cy="350" r="176" fill="none" stroke="url(#orbitRed)" stroke-width="12" stroke-dasharray="260 150 260 435.84"/>
+            <circle class="orbit-arc orbit-arc-secondary" cx="350" cy="350" r="192" fill="none" stroke="url(#orbitRed)" stroke-width="6" stroke-dasharray="280 170 280 476.37" stroke-dashoffset="-72"/>
+          </g>
+          <g class="orbit-track orbit-track-b">
+            <circle class="orbit-arc orbit-arc-primary" cx="350" cy="350" r="222" fill="none" stroke="url(#orbitRed)" stroke-width="11" stroke-dasharray="400 170 400 424.87"/>
+            <circle class="orbit-arc orbit-arc-secondary" cx="350" cy="350" r="240" fill="none" stroke="url(#orbitRed)" stroke-width="6" stroke-dasharray="350 190 350 617.96" stroke-dashoffset="-110"/>
+          </g>
+          <g class="orbit-track orbit-track-c">
+            <circle class="orbit-arc orbit-arc-primary" cx="350" cy="350" r="268" fill="none" stroke="url(#orbitRed)" stroke-width="9" stroke-dasharray="480 200 480 524.60"/>
+            <circle class="orbit-arc orbit-arc-secondary" cx="350" cy="350" r="286" fill="none" stroke="url(#orbitRed)" stroke-width="5" stroke-dasharray="410 220 410 757.00" stroke-dashoffset="-160"/>
+          </g>
+          <!-- One additional outer orbit: almost a full circle, with a small visible gap. -->
+          <g class="orbit-track orbit-track-d">
+            <circle class="orbit-outer-gap-ring" cx="350" cy="350" r="307" pathLength="1000"
+              fill="none" stroke="url(#orbitRed)" stroke-width="8" stroke-dasharray="978 22"/>
+          </g>
+        </svg>
+      </div>
+      <button id="mainOrb" class="main-orb" type="button" aria-label="Open Nexus bot controls">
+        <span class="orb-gloss"></span>
+        <span class="orb-balance" id="homeBalance">$0.00</span>
+        <span class="orb-ring"></span>
+      </button>
+    </section>
+
+    <section class="quick-stats">
+      <article class="stat-card"><span>SESSION P/L</span><strong id="homePnl">—</strong><small>Broker account</small></article>
+      <article class="stat-card"><span>TRADES</span><strong id="homeTrades">—</strong><small>Completed contracts</small></article>
+      <article class="stat-card"><span>WIN RATE</span><strong id="homeWinRate">—</strong><small>Settled trades</small></article>
+    </section>
+
+    <footer class="home-footer"><span>ADAPTIVE ENGINE · NEXUS MASK v2.8.3</span><span>DISCIPLINE OVER IMPULSE</span></footer>
+  </main>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="presentation">
+    <section id="workflowModal" class="workflow-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modal-header">
+        <div class="modal-heading"><span class="modal-kicker" id="modalKicker">NEXUS CONTROL</span><h2 id="modalTitle">Connect demo account</h2></div>
+        <button id="modalClose" class="modal-close" type="button" aria-label="Close window">×</button>
+      </header>
+      <div class="step-track" id="stepTrack"><span class="step active">01 <i>CONNECT</i></span><b></b><span class="step">02 <i>SETTINGS</i></span><b></b><span class="step">03 <i>SESSION</i></span></div>
+      <div class="modal-content" id="modalContent"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
