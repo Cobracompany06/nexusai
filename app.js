@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const API_BASE = (window.NEXUS_CONFIG?.API_BASE_URL || 'http://nexusai.vercel.app').replace(/\/$/, '');
+  const API_BASE = (window.NEXUS_CONFIG?.API_BASE_URL || 'https://nexusai-peach-phi.vercel.app').replace(/\/$/, '');
   const APP_VERSION = '2.8.3';
   const bootStartedAt = Date.now();
   const $ = (id) => document.getElementById(id);
