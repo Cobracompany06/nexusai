@@ -1,0 +1,2 @@
+# nexusai
+Pocket Option Bot
